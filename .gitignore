@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.env
+.DS_Store
+# Never commit Google credentials
+client_secret*.json
+credentials*.json
+token*.json

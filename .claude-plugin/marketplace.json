@@ -1,0 +1,11 @@
+{
+  "name": "admob-mcp",
+  "owner": { "name": "Wortise", "url": "https://wortise.com" },
+  "plugins": [
+    {
+      "name": "admob-mcp",
+      "source": "./",
+      "description": "AdMob reports and monetization skills for Claude: audit an account, explain eCPM changes, set price rules, add networks and run A/B tests."
+    }
+  ]
+}

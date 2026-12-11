@@ -1,0 +1,13 @@
+{
+  "name": "admob-mcp",
+  "description": "AdMob reports and monetization skills for Claude: audit an account, explain eCPM changes, set price rules, add networks and run A/B tests.",
+  "version": "0.1.0",
+  "author": { "name": "Wortise", "url": "https://wortise.com" },
+  "homepage": "https://github.com/nicomoscoloni/admob-mcp",
+  "repository": "https://github.com/nicomoscoloni/admob-mcp",
+  "license": "MIT",
+  "keywords": ["admob", "mcp", "claude-skills", "ecpm", "mediation", "app-monetization"],
+  "mcpServers": {
+    "admob": { "command": "npx", "args": ["-y", "github:nicomoscoloni/admob-mcp"] }
+  }
+}

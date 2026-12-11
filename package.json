@@ -1,0 +1,62 @@
+{
+  "name": "admob-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Google AdMob: ask Claude for revenue reports and, with Google's approval, edit apps, ad units and mediation through the v1beta API.",
+  "type": "module",
+  "bin": {
+    "admob-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "adboard-oauth-client.json"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "set-adboard-client": "node scripts/set-adboard-client.mjs"
+  },
+  "keywords": [
+    "admob",
+    "google-admob",
+    "admob-api",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "claude-code",
+    "claude-desktop",
+    "mediation",
+    "ad-monetization",
+    "app-monetization",
+    "mobile-ads",
+    "ad-revenue",
+    "ecpm",
+    "reporting",
+    "ai-agents"
+  ],
+  "author": "Wortise (https://wortise.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicomoscoloni/admob-mcp.git"
+  },
+  "homepage": "https://github.com/nicomoscoloni/admob-mcp#readme",
+  "bugs": "https://github.com/nicomoscoloni/admob-mcp/issues",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "google-auth-library": "^11.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
