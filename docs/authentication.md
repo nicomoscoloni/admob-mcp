@@ -10,8 +10,8 @@ Nothing to set up. Ask Claude to connect AdMob (the `connect_admob` tool), or ru
 npx -y github:nicomoscoloni/admob-mcp auth
 ```
 
-1. AdMob MCP listens on a random port of `127.0.0.1` and opens `https://dashboard.wortise.com/connector` with that address, a random `state` and a PKCE challenge.
-2. You select **Continue with AdMob** and approve read-only AdMob access on Google's consent screen, which shows Wortise. This is the same Google client as Wortise's [Try Us](https://dashboard.wortise.com/try-us).
+1. AdMob MCP listens on a random port of `127.0.0.1` and opens `https://pub.wortise.com/connector` with that address, a random `state` and a PKCE challenge.
+2. You select **Continue with AdMob** and approve read-only AdMob access on Google's consent screen, which shows Wortise. This is the same Google client as Wortise's [Try Us](https://pub.wortise.com/try-us).
 3. Google returns to the connector page, which hands the code to AdMob MCP on your computer.
 4. AdMob MCP sends the code and its PKCE verifier to Wortise's API, which adds the client secret and returns the tokens. AdMob MCP saves the refresh token in `token.json`.
 5. When the access token expires, AdMob MCP asks Wortise's API for a new one.
@@ -76,7 +76,7 @@ How it will work:
 | `ADMOB_MCP_TOKEN_FILE` | `token.json` in that folder | Saved login |
 | `ADMOB_ACCOUNT_ID` | The signed-in account | Default publisher ID, `pub-...` |
 | `ADMOB_MCP_ENABLE_WRITES` | Off | Set to `1` to offer edit tools |
-| `ADMOB_MCP_CONNECTOR_URL` | `https://dashboard.wortise.com/connector` | Wortise connector page |
+| `ADMOB_MCP_CONNECTOR_URL` | `https://pub.wortise.com/connector` | Wortise connector page |
 | `ADMOB_MCP_CONNECTOR_API_URL` | `https://api.pub.wortise.com/api/connector` | Wortise connector API |
 
 To use several AdMob accounts, add the server once per account with a different `ADMOB_MCP_CONFIG_DIR`.

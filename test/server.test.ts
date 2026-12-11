@@ -151,10 +151,10 @@ describe("connect_admob", () => {
     const client = new Client({ name: "test", version: "0" });
     const server = createServer(admob, {
       writesEnabled: false,
-      connect: async () => "https://dashboard.wortise.com/connector?state=x",
+      connect: async () => "https://pub.wortise.com/connector?state=x",
     });
     await Promise.all([server.connect(a), client.connect(b)]);
     const result = (await client.callTool({ name: "connect_admob", arguments: {} })) as any;
-    expect(result.content[0].text).toContain("https://dashboard.wortise.com/connector?state=x");
+    expect(result.content[0].text).toContain("https://pub.wortise.com/connector?state=x");
   });
 });

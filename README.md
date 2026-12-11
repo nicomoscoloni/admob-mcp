@@ -77,7 +77,7 @@ Any other MCP client that starts local servers can use the same command.
 
 **2. Connect AdMob**
 
-Ask Claude *"Connect my AdMob"*. It calls `connect_admob`, which opens Wortise's connector page at `dashboard.wortise.com/connector`. Select **Continue with AdMob**, pick the Google account of your AdMob and approve. You are sent back to AdMob MCP and the account stays connected, also in later sessions.
+Ask Claude *"Connect my AdMob"*. It calls `connect_admob`, which opens Wortise's connector page at `pub.wortise.com/connector`. Select **Continue with AdMob**, pick the Google account of your AdMob and approve. You are sent back to AdMob MCP and the account stays connected, also in later sessions.
 
 Prefer a terminal? `npx -y github:nicomoscoloni/admob-mcp auth` does the same.
 

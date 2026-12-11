@@ -5,7 +5,7 @@
 ## How the sign-in works
 
 1. Claude registers itself (dynamic client registration) and opens `/authorize`.
-2. The server sends the user to Wortise's connector page, `https://dashboard.wortise.com/connector`, with its own PKCE challenge and a sealed `state`.
+2. The server sends the user to Wortise's connector page, `https://pub.wortise.com/connector`, with its own PKCE challenge and a sealed `state`.
 3. The user approves AdMob access on Google. The page hands the code to `/oauth/callback` on this server.
 4. The server trades the code, with its PKCE verifier, at Wortise's connector API for a Google refresh token, and returns a code of its own to Claude.
 5. Claude trades that code for an access token and a refresh token. Both carry the Google refresh token, encrypted with `ADMOB_MCP_SECRET`.

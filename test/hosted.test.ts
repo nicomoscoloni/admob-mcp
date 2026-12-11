@@ -74,7 +74,7 @@ async function signIn() {
 describe("hosted connector", () => {
   it("signs in through Wortise's connector page and issues tokens that reach the MCP endpoint", async () => {
     const { client_id, connector, back } = await signIn();
-    expect(`${connector.origin}${connector.pathname}`).toBe("https://dashboard.wortise.com/connector");
+    expect(`${connector.origin}${connector.pathname}`).toBe("https://pub.wortise.com/connector");
     expect(connector.searchParams.get("callback")).toBe(`${base}/oauth/callback`);
     expect(connector.searchParams.get("state")!.length).toBeLessThan(2048);
     expect(`${back.origin}${back.pathname}`).toBe(CLAUDE_CALLBACK);

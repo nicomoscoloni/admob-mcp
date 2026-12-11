@@ -82,7 +82,7 @@ describe("sign-in", () => {
     });
     api.close();
     expect(run.intro).toContain("Wortise");
-    expect(`${run.url.origin}${run.url.pathname}`).toBe("https://dashboard.wortise.com/connector");
+    expect(`${run.url.origin}${run.url.pathname}`).toBe("https://pub.wortise.com/connector");
     expect(run.url.searchParams.get("callback")).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/callback$/);
     expect(run.url.searchParams.get("code_challenge")).toMatch(/^[\w-]{43}$/);
     expect(run.url.searchParams.has("write")).toBe(false);
@@ -94,7 +94,7 @@ describe("sign-in", () => {
         body: {
           code: "google-code",
           codeVerifier: expect.stringMatching(/^[\w-]{43}$/),
-          redirectUri: "https://dashboard.wortise.com/connector",
+          redirectUri: "https://pub.wortise.com/connector",
         },
       },
     ]);

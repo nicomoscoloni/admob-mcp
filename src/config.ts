@@ -21,7 +21,7 @@ export interface Config {
   connectorApiUrl: string;
 }
 
-export const DEFAULT_CONNECTOR_URL = "https://dashboard.wortise.com/connector";
+export const DEFAULT_CONNECTOR_URL = "https://pub.wortise.com/connector";
 export const DEFAULT_CONNECTOR_API_URL = "https://api.pub.wortise.com/api/connector";
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {

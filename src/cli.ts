@@ -23,7 +23,7 @@ Environment:
   ADMOB_MCP_CONFIG_DIR        Where credentials live (default ~/.config/admob-mcp)
   ADMOB_MCP_CLIENT_FILE       OAuth client file
   ADMOB_MCP_TOKEN_FILE        Saved login file
-  ADMOB_MCP_CONNECTOR_URL     Wortise connector page (default https://dashboard.wortise.com/connector)
+  ADMOB_MCP_CONNECTOR_URL     Wortise connector page (default https://pub.wortise.com/connector)
   ADMOB_MCP_CONNECTOR_API_URL Wortise connector API (default https://api.pub.wortise.com/api/connector)
 
 Hosted connector (serve):
