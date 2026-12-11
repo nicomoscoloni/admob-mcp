@@ -20,7 +20,16 @@ Accounts can hold thousands of apps and ad units, so pass a search or filter whe
 const WRITE_INSTRUCTIONS = `
 Write tools change the live account. Call them first without confirm to get a preview, show it to the user, and only pass confirm: true after the user agrees.`;
 
-export function createServer(client: AdMobClient, options: { writesEnabled: boolean }): McpServer {
+export interface ServerOptions {
+  writesEnabled: boolean;
+  /**
+   * Starts a sign-in and resolves its URL. Only the local server has it: the hosted connector signs
+   * in through Claude's own "Connect" button.
+   */
+  connect?: () => Promise<string>;
+}
+
+export function createServer(client: AdMobClient, options: ServerOptions): McpServer {
   const server = new McpServer(
     { name: "admob-mcp", version: VERSION },
     { instructions: INSTRUCTIONS + (options.writesEnabled ? WRITE_INSTRUCTIONS : "") },
@@ -29,5 +38,26 @@ export function createServer(client: AdMobClient, options: { writesEnabled: bool
   registerReadTools(server, client);
   registerPrompts(server);
   if (options.writesEnabled) registerWriteTools(server, client);
+  const { connect } = options;
+  if (connect) {
+    server.registerTool(
+      "connect_admob",
+      {
+        title: "Connect AdMob",
+        description:
+          "Starts the AdMob sign-in through Wortise and returns a link. Call it when another tool says AdMob is not connected, give the link to the user and wait until they say they approved access.",
+        inputSchema: {},
+        annotations: { readOnlyHint: true, openWorldHint: true },
+      },
+      async () => ({
+        content: [
+          {
+            type: "text" as const,
+            text: `Ask the user to open this link, choose their AdMob Google account and approve access. It also opened in their browser if one is available. Afterwards AdMob tools work.\n\n${await connect()}`,
+          },
+        ],
+      }),
+    );
+  }
   return server;
 }

@@ -143,3 +143,18 @@ describe("tools", () => {
     expect(calls).toHaveLength(0);
   });
 });
+
+describe("connect_admob", () => {
+  it("is offered by the local server and returns the sign-in link", async () => {
+    const admob = new AdMobClient(async () => "token", { accountId: "pub-1" });
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    const client = new Client({ name: "test", version: "0" });
+    const server = createServer(admob, {
+      writesEnabled: false,
+      connect: async () => "https://dashboard.wortise.com/connector?state=x",
+    });
+    await Promise.all([server.connect(a), client.connect(b)]);
+    const result = (await client.callTool({ name: "connect_admob", arguments: {} })) as any;
+    expect(result.content[0].text).toContain("https://dashboard.wortise.com/connector?state=x");
+  });
+});

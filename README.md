@@ -43,21 +43,9 @@ See [more examples](docs/examples.md), with the tools behind each answer.
 
 ## Quick start
 
-You need [Node.js 22 or later](https://nodejs.org) and a Google user with access to the AdMob account.
+You need [Node.js 22 or later](https://nodejs.org) and a Google user with access to the AdMob account. No Google Cloud project or OAuth client: you connect AdMob through [Wortise](https://wortise.com).
 
-**1. Sign in to AdMob**
-
-With your own Google OAuth client, which is free and takes [about 10 minutes to create](docs/authentication.md#use-your-own-oauth-client):
-
-```bash
-npx -y github:nicomoscoloni/admob-mcp auth --client /path/to/client_secret.json
-```
-
-Open the URL it prints and approve access. It asks only for read and report permissions.
-
-> **Coming soon: sign in with ADBoard.** `auth --adboard` will let you skip creating an OAuth client by using the one from [ADBoard](https://apps.apple.com/us/app/adboard-adsense-admob-app/id1536323593). The command is in place, but this version does not ship ADBoard's client yet. [Details](docs/authentication.md#sign-in-with-adboard).
-
-**2. Add it to Claude**
+**1. Install it in Claude**
 
 Claude Code, with the server and the skills together:
 
@@ -87,7 +75,23 @@ Claude Desktop: open Settings > Developer > Edit Config, add this and restart th
 
 Any other MCP client that starts local servers can use the same command.
 
+**2. Connect AdMob**
+
+Ask Claude *"Connect my AdMob"*. It calls `connect_admob`, which opens Wortise's connector page at `dashboard.wortise.com/connector`. Select **Continue with AdMob**, pick the Google account of your AdMob and approve. You are sent back to AdMob MCP and the account stays connected, also in later sessions.
+
+Prefer a terminal? `npx -y github:nicomoscoloni/admob-mcp auth` does the same.
+
 **3. Ask** *"How was my CPM this week?"*
+
+### Hosted connector
+
+Wortise can also run AdMob MCP as a remote connector, so it works in Claude on the web and on mobile with nothing installed. Add it in Claude under **Settings > Connectors > Add custom connector** with the URL of the deployment, such as `https://mcp.wortise.com/mcp`, and select **Connect**: the same `/connector` page signs you in. In Claude Code:
+
+```bash
+claude mcp add admob --transport http https://mcp.wortise.com/mcp
+```
+
+[How the hosted connector works and how to deploy it](docs/hosted-connector.md).
 
 ## Skills
 
@@ -112,6 +116,7 @@ They follow Google's published AdMob guidance and label rules of thumb as such. 
 | `mediation_report` | v1 | Earnings and observed eCPM across every ad source |
 | `compare_periods` | v1 | Two periods side by side, in total or by app, country, format and more |
 | `campaign_report` | v1beta | Results of campaigns run from AdMob |
+| `connect_admob` | | Sign-in link for Wortise's connector, when AdMob is not connected yet (local server only) |
 | `list_accounts`, `get_account` | v1 | Publisher account, currency and time zone |
 | `list_apps`, `list_ad_units` | v1 | Inventory, with search and filters |
 | `list_ad_sources`, `list_adapters` | v1beta | Networks available for mediation and the settings they need |
@@ -134,8 +139,9 @@ Each edit tool first returns a preview and changes nothing until it is called ag
 
 ## Privacy and security
 
-- Your login is stored in `~/.config/admob-mcp`, readable only by your user.
-- Data goes from Google to your computer and then to the AI client you use. There is no server in between and no telemetry.
+- Locally, your login is stored in `~/.config/admob-mcp`, readable only by your user. Your AdMob data goes from Google to your computer and then to the AI client you use, with no telemetry.
+- Wortise's connector only takes part in the sign-in and in renewing the access token, because its Google OAuth client secret cannot ship in an open source package. It does not store your token or read your AdMob data. With your own OAuth client (`auth --client`), Wortise is not involved at all.
+- The hosted connector keeps no database: your Google login travels encrypted inside the token Claude stores, and only the server can open it.
 - The default login cannot change your account.
 
 [Report a vulnerability](SECURITY.md) in private.
@@ -169,7 +175,7 @@ Check the dates, the time zone and the report type. Network reports cover only t
 <details>
 <summary>Does it work with ChatGPT, Cursor or other clients?</summary>
 
-It works with any MCP client that can start a local server over stdio. It is developed for Claude.
+It works with any MCP client that can start a local server over stdio, or that supports remote servers with OAuth for the hosted connector. It is developed for Claude.
 </details>
 
 <details>
