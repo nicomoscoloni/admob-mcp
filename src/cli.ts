@@ -27,7 +27,7 @@ Environment:
   ADMOB_MCP_CONNECTOR_API_URL Wortise connector API (default https://api.pub.wortise.com/api/connector)
 
 Hosted connector (serve):
-  ADMOB_MCP_PUBLIC_URL        Public base URL, such as https://mcp.wortise.com
+  ADMOB_MCP_PUBLIC_URL        Public base URL, such as https://mcp.pub.wortise.com
   ADMOB_MCP_SECRET            Key that seals the tokens Claude keeps (32+ random characters)
   PORT                        Port to listen on (default 8080)`;
 

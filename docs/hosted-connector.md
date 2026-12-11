@@ -23,30 +23,42 @@ The server keeps no database: client registrations, the sign-in state, codes and
 | `/oauth/callback` | Return from Wortise's connector page |
 | `/health` | Liveness |
 
-## Deploy
+## Deploy on Cloud Run (Wortise)
+
+From [Cloud Shell](https://shell.cloud.google.com) in Wortise's Google Cloud project, once:
 
 ```bash
-docker build -t admob-mcp .
-docker run -p 8080:8080 \
-  -e ADMOB_MCP_PUBLIC_URL=https://mcp.wortise.com \
-  -e ADMOB_MCP_SECRET="$(openssl rand -base64 48)" \
-  admob-mcp
+git clone https://github.com/nicomoscoloni/admob-mcp && cd admob-mcp
+REGION=us-central1
+
+# Key that seals the tokens Claude keeps. Changing it later signs everyone out.
+openssl rand -base64 48 | gcloud secrets create admob-mcp-secret --data-file=-
+
+gcloud run deploy admob-mcp --source . --region "$REGION" --allow-unauthenticated \
+  --set-env-vars ADMOB_MCP_PUBLIC_URL=https://mcp.pub.wortise.com \
+  --set-secrets ADMOB_MCP_SECRET=admob-mcp-secret:latest
+
+gcloud beta run domain-mappings create --service admob-mcp --domain mcp.pub.wortise.com --region "$REGION"
 ```
+
+Cloud Run's service account needs **Secret Manager Secret Accessor** on `admob-mcp-secret`. Create the DNS record that the domain mapping prints (or put the service behind the load balancer Wortise already uses). To update, run the `gcloud run deploy` line again from a fresh checkout.
+
+Then, on Wortise's side, set `VITE_CONNECTOR_CALLBACK_ORIGINS=https://mcp.pub.wortise.com` in the dashboard (Vercel) and redeploy it, so the connector page agrees to hand codes to this service.
 
 | Variable | Required | Purpose |
 |---|---|---|
 | `ADMOB_MCP_PUBLIC_URL` | Yes | Public HTTPS base URL. The connector URL for Claude is this plus `/mcp`. |
-| `ADMOB_MCP_SECRET` | Yes | 32 or more random characters. Keep it in a secret manager. |
-| `PORT` | No | Default `8080`. |
+| `ADMOB_MCP_SECRET` | Yes | 32 or more random characters, from Secret Manager. |
+| `PORT` | No | Set by Cloud Run. Default `8080`. |
 | `ADMOB_MCP_ENABLE_WRITES` | No | `1` asks for edit access at sign-in and offers the edit tools. |
 | `ADMOB_MCP_CONNECTOR_URL`, `ADMOB_MCP_CONNECTOR_API_URL` | No | Point at a Wortise staging environment. |
 
-Wortise's side must allow the deployment: the dashboard lists its origin in `VITE_CONNECTOR_CALLBACK_ORIGINS`, so the connector page agrees to hand codes to it.
+Several instances can run at once, since nothing is kept between requests. Each instance refuses a code it already redeemed; codes also expire after five minutes.
 
-Several instances can run behind a load balancer, since nothing is kept between requests. Each instance refuses a code it already redeemed; codes also expire after five minutes.
+Anywhere else, the Dockerfile works the same: `docker run -p 8080:8080 -e ADMOB_MCP_PUBLIC_URL=... -e ADMOB_MCP_SECRET=... <image>`.
 
 ## Add it to Claude
 
-- Claude (web, desktop, mobile): **Settings > Connectors > Add custom connector**, URL `https://mcp.wortise.com/mcp`, then **Connect**.
-- Claude Code: `claude mcp add admob --transport http https://mcp.wortise.com/mcp`, then `/mcp` to sign in.
-- Claude Code plugin: once the deployment is live, the plugin's `mcpServers` entry can point at it with `{ "type": "http", "url": "https://mcp.wortise.com/mcp" }` instead of `npx`.
+- Claude (web, desktop, mobile): **Settings > Connectors > Add custom connector**, URL `https://mcp.pub.wortise.com/mcp`, then **Connect**.
+- Claude Code: `claude mcp add admob --transport http https://mcp.pub.wortise.com/mcp`, then `/mcp` to sign in.
+- Claude Code plugin: its `mcpServers` entry points at `https://mcp.pub.wortise.com/mcp`, so installing the plugin is enough.

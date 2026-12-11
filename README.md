@@ -43,55 +43,34 @@ See [more examples](docs/examples.md), with the tools behind each answer.
 
 ## Quick start
 
-You need [Node.js 22 or later](https://nodejs.org) and a Google user with access to the AdMob account. No Google Cloud project or OAuth client: you connect AdMob through [Wortise](https://wortise.com).
+Nothing to install or run in a terminal, and no Google Cloud project: you connect AdMob through [Wortise](https://wortise.com).
 
-**1. Install it in Claude**
+**Claude (web, desktop, mobile)**: open **Settings > Connectors > Add custom connector**, name it *AdMob* with the URL `https://mcp.pub.wortise.com/mcp`, and select **Connect**.
 
-Claude Code, with the server and the skills together:
+**Claude Code**, with the server and the skills together:
 
 ```bash
 claude plugin marketplace add nicomoscoloni/admob-mcp
 claude plugin install admob-mcp@admob-mcp
 ```
 
-Claude Code, with the server only:
+Then run `/mcp`, pick *admob* and select **Authenticate**.
+
+Either way, Claude opens Wortise's connector page at `pub.wortise.com/connector`. Select **Continue with AdMob**, pick the Google account of your AdMob and approve. You are back in Claude and AdMob is connected.
+
+Then ask *"How was my CPM this week?"*
+
+[How the connector works and how Wortise deploys it](docs/hosted-connector.md).
+
+### Run it on your computer instead
+
+If you prefer a local server, with your login stored on your computer:
 
 ```bash
 claude mcp add admob -- npx -y github:nicomoscoloni/admob-mcp
 ```
 
-Claude Desktop: open Settings > Developer > Edit Config, add this and restart the app.
-
-```json
-{
-  "mcpServers": {
-    "admob": {
-      "command": "npx",
-      "args": ["-y", "github:nicomoscoloni/admob-mcp"]
-    }
-  }
-}
-```
-
-Any other MCP client that starts local servers can use the same command.
-
-**2. Connect AdMob**
-
-Ask Claude *"Connect my AdMob"*. It calls `connect_admob`, which opens Wortise's connector page at `pub.wortise.com/connector`. Select **Continue with AdMob**, pick the Google account of your AdMob and approve. You are sent back to AdMob MCP and the account stays connected, also in later sessions.
-
-Prefer a terminal? `npx -y github:nicomoscoloni/admob-mcp auth` does the same.
-
-**3. Ask** *"How was my CPM this week?"*
-
-### Hosted connector
-
-Wortise can also run AdMob MCP as a remote connector, so it works in Claude on the web and on mobile with nothing installed. Add it in Claude under **Settings > Connectors > Add custom connector** with the URL of the deployment, such as `https://mcp.wortise.com/mcp`, and select **Connect**: the same `/connector` page signs you in. In Claude Code:
-
-```bash
-claude mcp add admob --transport http https://mcp.wortise.com/mcp
-```
-
-[How the hosted connector works and how to deploy it](docs/hosted-connector.md).
+Claude Desktop: open Settings > Developer > Edit Config and add `{"mcpServers": {"admob": {"command": "npx", "args": ["-y", "github:nicomoscoloni/admob-mcp"]}}}`. Ask Claude *"Connect my AdMob"*: the `connect_admob` tool opens the same connector page. With your own OAuth client, see [Authentication](docs/authentication.md).
 
 ## Skills
 

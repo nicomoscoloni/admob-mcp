@@ -87,7 +87,7 @@ export function createHttpApp(config: Config, options: { publicUrl: URL; secret:
 
 /** Starts the hosted connector from the environment of `admob-mcp serve`. */
 export async function startHttpServer(config: Config, env: NodeJS.ProcessEnv): Promise<void> {
-  if (!env.ADMOB_MCP_PUBLIC_URL) throw new Error("Set ADMOB_MCP_PUBLIC_URL, such as https://mcp.wortise.com");
+  if (!env.ADMOB_MCP_PUBLIC_URL) throw new Error("Set ADMOB_MCP_PUBLIC_URL, such as https://mcp.pub.wortise.com");
   if (!env.ADMOB_MCP_SECRET) throw new Error("Set ADMOB_MCP_SECRET to 32 or more random characters.");
   const app = createHttpApp(config, { publicUrl: new URL(env.ADMOB_MCP_PUBLIC_URL), secret: env.ADMOB_MCP_SECRET });
   const port = Number(env.PORT || 8080);
