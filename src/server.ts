@@ -23,8 +23,8 @@ Write tools change the live account. Call them first without confirm to get a pr
 export interface ServerOptions {
   writesEnabled: boolean;
   /**
-   * Starts a sign-in and resolves its URL. Only the local server has it: the hosted connector signs
-   * in through Claude's own "Connect" button.
+   * Starts a sign-in and resolves its URL. Only the local server has it: Wortise's hosted connector
+   * signs in through Claude's own "Connect" button.
    */
   connect?: () => Promise<string>;
 }

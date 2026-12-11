@@ -15,7 +15,6 @@ Usage:
   admob-mcp auth --client <file.json>    Sign in with your own OAuth client
   admob-mcp auth --adboard               Sign in with ADBoard's OAuth client
   admob-mcp auth --write                 Sign in again with edit permission
-  admob-mcp serve                        Start the hosted connector (Streamable HTTP + OAuth)
 
 Environment:
   ADMOB_MCP_ENABLE_WRITES=1   Offer the v1beta edit tools
@@ -24,12 +23,7 @@ Environment:
   ADMOB_MCP_CLIENT_FILE       OAuth client file
   ADMOB_MCP_TOKEN_FILE        Saved login file
   ADMOB_MCP_CONNECTOR_URL     Wortise connector page (default https://pub.wortise.com/connector)
-  ADMOB_MCP_CONNECTOR_API_URL Wortise connector API (default https://api.pub.wortise.com/api/connector)
-
-Hosted connector (serve):
-  ADMOB_MCP_PUBLIC_URL        Public base URL, such as https://mcp.pub.wortise.com
-  ADMOB_MCP_SECRET            Key that seals the tokens Claude keeps (32+ random characters)
-  PORT                        Port to listen on (default 8080)`;
+  ADMOB_MCP_CONNECTOR_API_URL Wortise connector API (default https://api.pub.wortise.com/api/connector)`;
 
 async function main(): Promise<void> {
   const { values, positionals } = parseArgs({
@@ -53,10 +47,6 @@ async function main(): Promise<void> {
       write: values.write,
       openBrowser: true,
     });
-  }
-  if (positionals[0] === "serve") {
-    const { startHttpServer } = await import("./http.js");
-    return startHttpServer(config, process.env);
   }
   if (positionals.length) throw new Error(`Unknown command "${positionals[0]}". Try --help.`);
 
