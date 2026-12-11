@@ -1,5 +1,6 @@
 {
   "name": "admob-mcp",
+  "description": "AdMob reports and monetization skills for Claude.",
   "owner": { "name": "Wortise", "url": "https://wortise.com" },
   "plugins": [
     {

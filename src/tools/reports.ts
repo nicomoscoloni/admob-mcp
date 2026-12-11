@@ -24,7 +24,7 @@ function reportShape<D extends readonly [string, ...string[]], M extends readonl
     filters: z
       .array(z.object({ dimension: z.enum(dimensions), values: z.array(z.string()).min(1) }))
       .optional()
-      .describe("Keep rows matching any value. Use IDs, not names: app ID, ad unit ID, US, ANDROID."),
+      .describe("Keep rows matching any value. Use IDs, not names: an app ID, an ad unit ID, US. Values are case-sensitive, and a wrong one returns no rows instead of an error. FORMAT is lowercase here: rewarded, interstitial, banner, native, app_open. If unsure, run the report with that dimension and copy its value."),
     sort: z
       .array(
         z.object({

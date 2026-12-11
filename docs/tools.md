@@ -15,7 +15,7 @@ Earnings and performance of the AdMob Network: earnings, impressions, RPM, match
 | `end_date` (required) | string | YYYY-MM-DD, inclusive. |
 | `dimensions` | list of: `DATE`, `MONTH`, `WEEK`, `AD_UNIT`, `APP`, `AD_TYPE`, `COUNTRY`, `FORMAT`, `PLATFORM`, `MOBILE_OS_VERSION`, `GMA_SDK_VERSION`, `APP_VERSION_NAME`, `SERVING_RESTRICTION` | How to break rows down. Empty returns one total row. |
 | `metrics` (required) | list of: `AD_REQUESTS`, `CLICKS`, `ESTIMATED_EARNINGS`, `IMPRESSIONS`, `IMPRESSION_CTR`, `IMPRESSION_RPM`, `MATCHED_REQUESTS`, `MATCH_RATE`, `SHOW_RATE` |  |
-| `filters` | list of objects | Keep rows matching any value. Use IDs, not names: app ID, ad unit ID, US, ANDROID. |
+| `filters` | list of objects | Keep rows matching any value. Use IDs, not names: an app ID, an ad unit ID, US. Values are case-sensitive, and a wrong one returns no rows instead of an error. FORMAT is lowercase here: rewarded, interstitial, banner, native, app_open. If unsure, run the report with that dimension and copy its value. |
 | `sort` | list of objects | Defaults to oldest first for time reports, otherwise the first metric, highest first. |
 | `currency` | string | ISO 4217 code. Defaults to the account currency. |
 | `max_rows` | integer | Default: `200`. |
@@ -35,7 +35,7 @@ Earnings and performance across every mediated ad source, including third-party 
 | `end_date` (required) | string | YYYY-MM-DD, inclusive. |
 | `dimensions` | list of: `DATE`, `MONTH`, `WEEK`, `AD_SOURCE`, `AD_SOURCE_INSTANCE`, `AD_UNIT`, `APP`, `MEDIATION_GROUP`, `COUNTRY`, `FORMAT`, `PLATFORM`, `MOBILE_OS_VERSION`, `GMA_SDK_VERSION`, `APP_VERSION_NAME`, `SERVING_RESTRICTION` | How to break rows down. Empty returns one total row. |
 | `metrics` (required) | list of: `AD_REQUESTS`, `CLICKS`, `ESTIMATED_EARNINGS`, `IMPRESSIONS`, `IMPRESSION_CTR`, `MATCHED_REQUESTS`, `MATCH_RATE`, `OBSERVED_ECPM`, `AD_LOAD_LATENCY` |  |
-| `filters` | list of objects | Keep rows matching any value. Use IDs, not names: app ID, ad unit ID, US, ANDROID. |
+| `filters` | list of objects | Keep rows matching any value. Use IDs, not names: an app ID, an ad unit ID, US. Values are case-sensitive, and a wrong one returns no rows instead of an error. FORMAT is lowercase here: rewarded, interstitial, banner, native, app_open. If unsure, run the report with that dimension and copy its value. |
 | `sort` | list of objects | Defaults to oldest first for time reports, otherwise the first metric, highest first. |
 | `currency` | string | ISO 4217 code. Defaults to the account currency. |
 | `max_rows` | integer | Default: `200`. |

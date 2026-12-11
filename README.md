@@ -12,7 +12,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nicomoscoloni/admob-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/nicomoscoloni/admob-mcp/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-16a34a"></a>
   <a href="https://modelcontextprotocol.io"><img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-server-6b7280"></a>
 </p>
