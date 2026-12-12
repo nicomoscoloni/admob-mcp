@@ -29,10 +29,19 @@ From [Cloud Shell](https://shell.cloud.google.com) in Wortise's Google Cloud pro
 
 ```bash
 git clone https://github.com/nicomoscoloni/admob-mcp && cd admob-mcp
+gcloud config set project PROJECT_ID   # Wortise's project: `gcloud projects list`
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com \
+  artifactregistry.googleapis.com secretmanager.googleapis.com
 REGION=us-central1
 
 # Key that seals the tokens Claude keeps. Changing it later signs everyone out.
 openssl rand -base64 48 | gcloud secrets create admob-mcp-secret --data-file=-
+
+# Let Cloud Run's default service account read it.
+PROJECT_NUMBER=$(gcloud projects describe "$(gcloud config get-value project)" --format='value(projectNumber)')
+gcloud secrets add-iam-policy-binding admob-mcp-secret \
+  --member="serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com" \
+  --role=roles/secretmanager.secretAccessor
 
 gcloud run deploy admob-mcp --source . --region "$REGION" --allow-unauthenticated \
   --set-env-vars ADMOB_MCP_PUBLIC_URL=https://mcp.pub.wortise.com \
@@ -41,7 +50,7 @@ gcloud run deploy admob-mcp --source . --region "$REGION" --allow-unauthenticate
 gcloud beta run domain-mappings create --service admob-mcp --domain mcp.pub.wortise.com --region "$REGION"
 ```
 
-Cloud Run's service account needs **Secret Manager Secret Accessor** on `admob-mcp-secret`. Create the DNS record that the domain mapping prints (or put the service behind the load balancer Wortise already uses). To update, run the `gcloud run deploy` line again from a fresh checkout.
+Create the DNS record that the domain mapping prints (or put the service behind the load balancer Wortise already uses). To update, run the `gcloud run deploy` line again from a fresh checkout.
 
 Then, on Wortise's side, set `VITE_CONNECTOR_CALLBACK_ORIGINS=https://mcp.pub.wortise.com` in the dashboard (Vercel) and redeploy it, so the connector page agrees to hand codes to this service.
 
