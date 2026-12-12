@@ -45,7 +45,7 @@ See [more examples](docs/examples.md), with the tools behind each answer.
 
 Nothing to install or run in a terminal, and no Google Cloud project: you connect AdMob through [Wortise](https://wortise.com).
 
-**Claude (web, desktop, mobile)**: open **Settings > Connectors > Add custom connector**, name it *AdMob* with the URL `https://api.pub.wortise.com/api/mcp`, and select **Connect**.
+**Claude (web, desktop, mobile)**: open **Settings > Connectors > Add custom connector**, name it *AdMob* with the URL `https://mcp.pub.wortise.com/mcp`, and select **Connect**.
 
 **Claude Code**, with the server and the skills together:
 
@@ -60,7 +60,7 @@ Either way, Claude opens Wortise's connector page at `pub.wortise.com/connector`
 
 Then ask *"How was my CPM this week?"*
 
-Wortise runs the connector on its own API: the sign-in uses Wortise's Google client, and your Google login travels encrypted inside the token Claude keeps. Wortise does not store it.
+[How the connector works and how Wortise deploys it](docs/hosted-connector.md).
 
 ### Run it on your computer instead
 
@@ -120,7 +120,7 @@ Each edit tool first returns a preview and changes nothing until it is called ag
 
 - Locally, your login is stored in `~/.config/admob-mcp`, readable only by your user. Your AdMob data goes from Google to your computer and then to the AI client you use, with no telemetry.
 - Wortise's connector only takes part in the sign-in and in renewing the access token, because its Google OAuth client secret cannot ship in an open source package. It does not store your token or read your AdMob data. With your own OAuth client (`auth --client`), Wortise is not involved at all.
-- The hosted connector (`api.pub.wortise.com/api/mcp`) keeps no database of logins: your Google login travels encrypted inside the token Claude stores, and only Wortise's API can open it. Your AdMob data passes through Wortise's API on its way to Claude.
+- The hosted connector keeps no database: your Google login travels encrypted inside the token Claude stores, and only the server can open it.
 - The default login cannot change your account.
 
 [Report a vulnerability](SECURITY.md) in private.

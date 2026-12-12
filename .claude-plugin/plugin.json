@@ -20,7 +20,7 @@
   "mcpServers": {
     "admob": {
       "type": "http",
-      "url": "https://api.pub.wortise.com/api/mcp"
+      "url": "https://mcp.pub.wortise.com/mcp"
     }
   }
 }

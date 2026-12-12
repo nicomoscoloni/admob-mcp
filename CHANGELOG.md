@@ -4,7 +4,7 @@
 
 - Connect AdMob through Wortise's connector (`pub.wortise.com/connector`) with no OAuth client of your own. It is now the default for `auth`.
 - `connect_admob` tool: Claude starts the sign-in and gives you the link.
-- Hosted connector at `https://api.pub.wortise.com/api/mcp`, which Wortise runs from this package (`admob-mcp/server`). The plugin uses it: install it and select Connect.
+- Hosted connector: `admob-mcp serve` runs AdMob MCP over Streamable HTTP with OAuth for Claude's custom connectors, signing in through the same page. Stateless, with a Dockerfile.
 
 ## 0.1.0
 
