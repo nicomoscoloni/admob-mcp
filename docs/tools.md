@@ -159,6 +159,12 @@ Third-party network settings attached to one ad unit. v1beta method that require
 | `limit` | integer | Maximum items to return. Default: `50`. |
 | `offset` | integer | Matches to skip, to read the next batch. Default: `0`. |
 
+## Connecting
+
+### `connect_admob`
+
+Only on the local server. Starts the sign-in through Wortise's connector and returns the link, which also opens in the browser when there is one. Other tools ask Claude to call it when AdMob is not connected. It takes no parameters; the login finishes in the background and the next tool call uses it. The hosted connector does not have it: Claude's **Connect** button signs in.
+
 ## Editing
 
 Only available with [write access](write-access.md).
